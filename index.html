@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>〈鴻門宴〉生死局：數位互動抉擇與心理博弈遊戲</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        chu: {
+                            red: '#991b1b',
+                            gold: '#d97706',
+                            dark: '#1e1b18'
+                        },
+                        han: {
+                            blue: '#1e3a8a',
+                            gold: '#ca8a04',
+                            dark: '#0f172a'
+                        },
+                        parchment: '#fef3c7',
+                        crimson: '#8c1d1d'
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar and animations */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+        .parchment-bg {
+            background-color: #1c1917;
+            background-image: radial-gradient(#292524 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .gold-border {
+            border: 2px solid #b45309;
+            box-shadow: 0 0 15px rgba(180, 83, 9, 0.2);
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(217, 119, 6, 0.4);
+        }
+        .red-glow {
+            box-shadow: 0 0 20px rgba(185, 28, 28, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-stone-950 text-stone-200 font-sans min-h-screen flex flex-col antialiased selection:bg-amber-800 selection:text-amber-100 parchment-bg">
+
+    <!-- Opening Cover -->
+    <section id="coverScreen" class="fixed inset-0 z-[60] overflow-y-auto bg-stone-950" aria-labelledby="coverTitle">
+        <img src="ChatGPT%20Image%202026%E5%B9%B48%E6%9C%8816%E6%97%A5%20%E4%B8%8A%E5%8D%8810_45_48.png" alt="楚漢兩軍在鴻門宴前對峙" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/50 to-stone-950/65"></div>
+        <div class="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 py-16 md:px-12">
+            <div class="max-w-2xl border-l-4 border-amber-500 pl-6 md:pl-8">
+                <p class="mb-4 text-sm font-bold tracking-[0.35em] text-amber-300">高中國文互動教案</p>
+                <h1 id="coverTitle" class="font-serif text-5xl font-black leading-tight text-amber-100 drop-shadow-lg md:text-7xl">〈鴻門宴〉<br>生死局</h1>
+                <p class="mt-6 max-w-xl font-serif text-base leading-relaxed text-stone-200 md:text-lg">楚漢爭霸的宴席之上，一次示弱、一次沉默、一次離席，都可能改寫天下歸屬。</p>
+                <div class="mt-8 flex flex-wrap items-center gap-3 text-xs text-stone-300">
+                    <span class="rounded-full border border-amber-600/60 bg-stone-950/60 px-3 py-1.5">歷史情境抉擇</span>
+                    <span class="rounded-full border border-amber-600/60 bg-stone-950/60 px-3 py-1.5">心理博弈推演</span>
+                    <span class="rounded-full border border-amber-600/60 bg-stone-950/60 px-3 py-1.5">楚漢關中爭霸</span>
+                </div>
+                <button type="button" onclick="startGame()" class="mt-10 rounded-xl bg-gradient-to-r from-amber-500 to-amber-700 px-6 py-3 text-base font-bold text-stone-950 shadow-lg transition hover:from-amber-400 hover:to-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-200 focus:ring-offset-2 focus:ring-offset-stone-950">
+                    進入生死局 <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Header -->
+    <header class="border-b border-amber-900/40 bg-stone-900/90 backdrop-blur sticky top-0 z-50 px-4 py-3 shadow-lg">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-700 to-red-900 flex items-center justify-center text-amber-200 font-serif font-black text-xl shadow border border-amber-500/30">
+                    鴻
+                </div>
+                <div>
+                    <h1 class="text-xl font-serif font-bold text-amber-100 tracking-wide flex items-center gap-2">
+                        〈鴻門宴〉生死局
+                        <span class="text-xs bg-amber-900/60 text-amber-300 border border-amber-700/50 px-2 py-0.5 rounded font-sans font-normal">高中國文互動教案</span>
+                    </h1>
+                    <p class="text-xs text-stone-400">楚漢關中爭霸 ✕ 歷史情境抉擇 ✕ 心理博弈推演</p>
+                </div>
+            </div>
+
+            <!-- Global Controls -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button id="audioToggleBtn" onclick="toggleAudio()" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700 text-xs flex items-center gap-2 transition">
+                    <i class="fa-solid fa-volume-high text-amber-500" id="audioIcon"></i>
+                    <span id="audioText" class="hidden sm:inline">音效開</span>
+                </button>
+                <button onclick="openKnowledgeModal()" class="px-3 py-1.5 rounded-lg bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700/60 text-xs flex items-center gap-2 transition">
+                    <i class="fa-solid fa-book-bookmark text-amber-400"></i>
+                    <span>課文考點圖卡</span>
+                </button>
+                <button onclick="resetGame()" class="px-3 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 text-red-200 border border-red-800/60 text-xs flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span class="hidden sm:inline">重新開始</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Role & Status Panel (Left Column on large screens) -->
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+            
+            <!-- Character Choice / Current Status Card -->
+            <div id="roleCard" class="bg-stone-900/90 border border-amber-900/40 rounded-xl p-5 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-3 opacity-10 text-6xl text-amber-500 font-serif font-black">霸</div>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-amber-500 mb-3 flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-shield"></i> 當前扮演角色與陣營
+                </h2>
+
+                <div id="roleSelector" class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="selectLiubang" onclick="selectFaction('liubang')" class="p-3 rounded-lg border border-amber-600/50 bg-amber-950/40 hover:bg-amber-900/60 text-left transition relative overflow-hidden group">
+                        <div class="text-amber-300 font-serif font-bold text-base flex items-center justify-between">
+                            劉邦（沛公）
+                            <i class="fa-solid fa-crown text-xs text-amber-500 opacity-0 group-hover:opacity-100 transition"></i>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1">漢陣營．兵力10萬<br><span class="text-amber-400/80">柔韌生存與靈活外交</span></p>
+                    </button>
+                    <button id="selectXiangyu" onclick="selectFaction('xiangyu')" class="p-3 rounded-lg border border-stone-800 bg-stone-800/40 hover:bg-stone-800 text-left transition relative overflow-hidden group opacity-60">
+                        <div class="text-stone-300 font-serif font-bold text-base flex items-center justify-between">
+                            項羽（霸王）
+                            <i class="fa-solid fa-shield-halved text-xs text-red-500 opacity-0 group-hover:opacity-100 transition"></i>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1">楚陣營．兵力40萬<br><span class="text-red-400/80">西楚霸王與剛愎博弈</span></p>
+                    </button>
+                </div>
+
+                <!-- Status Gauges -->
+                <div class="space-y-3 pt-2 border-t border-stone-800">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-stone-400" id="gauge1Label">項羽疑心值（警戒度）</span>
+                            <span class="font-bold text-amber-400" id="gauge1Val">45%</span>
+                        </div>
+                        <div class="w-full bg-stone-800 rounded-full h-2 overflow-hidden border border-stone-700">
+                            <div id="gauge1Bar" class="bg-gradient-to-r from-amber-500 to-red-600 h-2 rounded-full transition-all duration-500" style="width: 45%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-stone-400" id="gauge2Label">漢軍生存安全率</span>
+                            <span class="font-bold text-emerald-400" id="gauge2Val">60%</span>
+                        </div>
+                        <div class="w-full bg-stone-800 rounded-full h-2 overflow-hidden border border-stone-700">
+                            <div id="gauge2Bar" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-2 rounded-full transition-all duration-500" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guanzhong Military Map & Force Comparison -->
+            <div class="bg-stone-900/90 border border-amber-900/40 rounded-xl p-5 shadow-xl flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xs font-semibold text-amber-500 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-map-location-dot"></i> 關中地理與兵力對峙圖
+                        </h3>
+                        <span class="text-xs bg-red-950 text-red-300 border border-red-800/50 px-2 py-0.5 rounded font-mono">40萬 vs 10萬</span>
+                    </div>
+
+                    <!-- Force Bar Comparison -->
+                    <div class="mb-4 bg-stone-950 p-2.5 rounded-lg border border-stone-800">
+                        <div class="flex justify-between text-xs mb-1.5 font-bold">
+                            <span class="text-red-400"><i class="fa-solid fa-flag"></i> 項羽楚軍 (40萬)</span>
+                            <span class="text-blue-400"><i class="fa-solid fa-flag"></i> 劉邦漢軍 (10萬)</span>
+                        </div>
+                        <div class="h-3 w-full bg-blue-900 rounded-full overflow-hidden flex border border-stone-700">
+                            <div class="bg-red-700 h-full transition-all duration-500" style="width: 80%;"></div>
+                            <div class="bg-blue-600 h-full transition-all duration-500" style="width: 20%;"></div>
+                        </div>
+                        <p class="text-[11px] text-stone-400 mt-1.5 text-center">楚軍實力為漢軍四倍，鴻門距離霸上僅四十里！</p>
+                    </div>
+
+                    <!-- SVG Map Visual -->
+                    <div class="relative w-full h-48 bg-stone-950 border border-amber-900/30 rounded-lg overflow-hidden flex items-center justify-center p-2">
+                        <svg viewBox="0 0 400 220" class="w-full h-full">
+                            <!-- Background Rivers & Mountains -->
+                            <path d="M 10 180 Q 150 140 390 170" stroke="#1e293b" stroke-width="12" fill="none" />
+                            <path d="M 10 180 Q 150 140 390 170" stroke="#334155" stroke-width="4" fill="none" />
+                            
+                            <!-- Mountains (Hangu Pass area) -->
+                            <path d="M 330 30 L 350 70 L 320 110 Z" fill="#27272a" stroke="#3f3f46" stroke-width="1" />
+                            <path d="M 350 50 L 380 90 L 340 130 Z" fill="#18181b" stroke="#27272a" stroke-width="1" />
+                            <text x="345" y="105" fill="#a1a1aa" font-size="10" font-family="serif">函谷關</text>
+
+                            <!-- Xianyang Castle -->
+                            <rect x="50" y="45" width="40" height="30" fill="#262626" stroke="#d97706" stroke-width="1" rx="2"/>
+                            <text x="56" y="64" fill="#fbbf24" font-size="11" font-weight="bold" font-family="serif">咸陽</text>
+
+                            <!-- Bashang Camp (Liu Bang) -->
+                            <circle id="mapBashang" cx="120" cy="115" r="14" fill="#1e3a8a" fill-opacity="0.8" stroke="#60a5fa" stroke-width="2" />
+                            <text x="108" y="120" fill="#ffffff" font-size="11" font-weight="bold" font-family="serif">霸上</text>
+                            <text x="95" y="142" fill="#93c5fd" font-size="9">劉邦軍10萬</text>
+
+                            <!-- Hongmen Camp (Xiang Yu) -->
+                            <circle id="mapHongmen" cx="240" cy="95" r="18" fill="#7f1d1d" fill-opacity="0.8" stroke="#f87171" stroke-width="2" />
+                            <text x="228" y="100" fill="#ffffff" font-size="11" font-weight="bold" font-family="serif">鴻門</text>
+                            <text x="215" y="123" fill="#fca5a5" font-size="9">項羽軍40萬</text>
+
+                            <!-- Zhiyang Trail (Zhiyangdao) -->
+                            <path d="M 230 105 C 190 150 160 140 130 120" stroke="#d97706" stroke-width="2" stroke-dasharray="4,4" fill="none" />
+                            <text x="160" y="150" fill="#f59e0b" font-size="9" font-family="serif">芷陽小道(逃跑路線)</text>
+
+                            <!-- Distance Indicator -->
+                            <line x1="134" y1="110" x2="222" y2="98" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="2,2"/>
+                            <text x="165" y="96" fill="#f87171" font-size="9" font-weight="bold">相距四十里</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="mt-3 text-xs text-stone-400 bg-stone-950/80 p-2.5 rounded border border-stone-800 flex items-center justify-between">
+                    <span><i class="fa-solid fa-compass text-amber-500"></i> 地理優勢：秦關中四塞之地</span>
+                    <button onclick="openSeatingModal()" class="text-amber-400 hover:underline font-bold flex items-center gap-1">
+                        查看席間座次圖 <i class="fa-solid fa-arrow-right-long"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Story & Decision Stage Panel (Right Column on large screens) -->
+        <section class="lg:col-span-8 flex flex-col gap-6">
+
+            <!-- Chapter Header & Narrative Box -->
+            <div class="bg-stone-900/90 border border-amber-900/40 rounded-xl p-6 shadow-xl flex-1 flex flex-col justify-between">
+                <div>
+                    <!-- Badge and Title -->
+                    <div class="flex items-center justify-between mb-4 border-b border-stone-800 pb-3">
+                        <span id="chapterBadge" class="bg-amber-950 text-amber-300 border border-amber-700/60 px-3 py-1 rounded-full text-xs font-bold tracking-wider">
+                            第一章：告密與夜訪
+                        </span>
+                        <span id="chapterProgress" class="text-xs text-stone-400 font-mono">關卡 1 / 4</span>
+                    </div>
+
+                    <h2 id="storyTitle" class="text-2xl font-serif font-bold text-amber-100 mb-4 tracking-wide leading-tight">
+                        曹無傷告密與項伯夜訪
+                    </h2>
+
+                    <!-- Main Story Narrative Text -->
+                    <div id="storyNarrative" class="text-stone-300 text-sm md:text-base leading-relaxed space-y-3 font-serif bg-stone-950/60 p-5 rounded-lg border border-stone-800">
+                        秦朝滅亡，你（劉邦）率兵先入咸陽，為安撫民心退守霸上。不料左司馬曹無傷派人向項羽告密：「沛公欲王關中，使子嬰為相，珍寶盡有之。」<br><br>
+                        項羽兵力 40 萬怒攻函谷關，楚軍明日即將進攻霸上！深夜，楚軍左尹項伯（項羽叔父）因與張良舊好，連夜騎馬趕到霸上勸張良快逃。張良將此情情報告於你，你該如何回應？
+                    </div>
+
+                    <!-- Character Quotes / Intel Cards -->
+                    <div id="characterIntel" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Decision Choices Box -->
+                <div class="mt-6 pt-4 border-t border-stone-800">
+                    <h3 class="text-xs font-semibold text-amber-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-code-branch"></i> 請做出你的戰略決策：
+                    </h3>
+
+                    <div id="choicesContainer" class="space-y-3">
+                        <!-- Dynamic Choice Buttons Injected Here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Modal / Result Banner -->
+            <div id="feedbackBox" class="hidden bg-stone-900 border border-amber-500/50 rounded-xl p-5 shadow-2xl animate-fade-in">
+                <div class="flex items-start gap-4">
+                    <div id="feedbackIcon" class="w-12 h-12 rounded-full bg-amber-900/50 border border-amber-500 flex items-center justify-center text-amber-300 text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 id="feedbackTitle" class="font-serif font-bold text-lg text-amber-200 mb-1">決策影響報告</h4>
+                        <p id="feedbackText" class="text-sm text-stone-300 leading-relaxed mb-3">...</p>
+                        
+                        <div class="flex items-center justify-between pt-2 border-t border-stone-800 text-xs">
+                            <span id="feedbackImpact" class="text-amber-400 font-semibold">疑心值 -25% | 生存率 +20%</span>
+                            <button id="nextChapterBtn" onclick="nextChapter()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-bold transition shadow">
+                                進入下一關節點 <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Modal: Interactive Classical Seating Protocol (鴻門宴座次圖) -->
+    <div id="seatingModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-stone-900 border border-amber-600/50 rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-stone-800 pb-3">
+                <div>
+                    <h3 class="text-xl font-serif font-bold text-amber-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chair text-amber-500"></i> 鴻門宴席座次禮制與政治尊卑隱喻
+                    </h3>
+                    <p class="text-xs text-stone-400">古代帝王/諸侯宴飲座次隱含極其嚴格的權力秩序</p>
+                </div>
+                <button onclick="closeSeatingModal()" class="text-stone-400 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Interactive Seating Diagram -->
+            <div class="bg-stone-950 p-6 rounded-xl border border-stone-800 relative mb-4">
+                <div class="text-center text-xs text-amber-500 font-serif mb-4">〔 鴻門宴大帳 內部示意圖 〕</div>
+
+                <!-- Table Center -->
+                <div class="grid grid-cols-3 grid-rows-3 gap-4 max-w-md mx-auto items-center justify-center text-center">
+                    
+                    <!-- North Position (Facing South) - Fan Zeng -->
+                    <div class="col-start-2 row-start-1 bg-stone-900 border border-amber-700 p-3 rounded-lg hover:bg-amber-950/60 cursor-pointer transition" onclick="showSeatInfo('fanzeng')">
+                        <div class="text-xs text-amber-400 font-bold">北坐朝南（次尊）</div>
+                        <div class="font-serif font-bold text-stone-200 mt-1">亞父 范增</div>
+                        <div class="text-[10px] text-stone-400">長者/監視位</div>
+                    </div>
+
+                    <!-- West Position (Facing East) - Xiang Yu & Xiang Bo -->
+                    <div class="col-start-1 row-start-2 bg-stone-900 border border-red-600 p-3 rounded-lg hover:bg-red-950/60 cursor-pointer transition" onclick="showSeatInfo('xiangyu')">
+                        <div class="text-xs text-red-400 font-bold">坐西朝東（最尊）</div>
+                        <div class="font-serif font-bold text-stone-100 mt-1">項羽．項伯</div>
+                        <div class="text-[10px] text-stone-400">主宰/帝王位</div>
+                    </div>
+
+                    <!-- Banquet Table -->
+                    <div class="col-start-2 row-start-2 bg-amber-950/80 border-2 border-amber-600/60 rounded-xl p-4 flex flex-col items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-wine-glass text-amber-500 text-xl mb-1"></i>
+                        <span class="text-xs text-amber-300 font-serif font-bold">宴席案几</span>
+                    </div>
+
+                    <!-- East Position (Facing West) - Zhang Liang -->
+                    <div class="col-start-3 row-start-2 bg-stone-900 border border-blue-700 p-3 rounded-lg hover:bg-blue-950/60 cursor-pointer transition" onclick="showSeatInfo('zhangliang')">
+                        <div class="text-xs text-blue-400 font-bold">東坐朝西（侍從卑位）</div>
+                        <div class="font-serif font-bold text-stone-200 mt-1">謀士 張良</div>
+                        <div class="text-[10px] text-stone-400">隨侍/接應位</div>
+                    </div>
+
+                    <!-- South Position (Facing North) - Liu Bang -->
+                    <div class="col-start-2 row-start-3 bg-stone-900 border border-amber-500 p-3 rounded-lg hover:bg-amber-950/60 cursor-pointer transition" onclick="showSeatInfo('liubang')">
+                        <div class="text-xs text-amber-400 font-bold">南坐朝北（最卑）</div>
+                        <div class="font-serif font-bold text-amber-300 mt-1">沛公 劉邦</div>
+                        <div class="text-[10px] text-stone-400">臣屬謝罪位</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Seat Explanation Details Box -->
+            <div id="seatDetailBox" class="bg-stone-950/80 border border-stone-800 p-4 rounded-xl text-xs text-stone-300 leading-relaxed font-serif">
+                點擊上方座次區域，查看該座位的古典禮制意涵與現場政治氛圍！
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Knowledge Cards (高中國文重點考點) -->
+    <div id="knowledgeModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-stone-900 border border-amber-600/50 rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-stone-800 pb-3">
+                <div>
+                    <h3 class="text-xl font-serif font-bold text-amber-200 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-amber-500"></i> 〈鴻門宴〉高中國文核心成語與考點
+                    </h3>
+                    <p class="text-xs text-stone-400">司馬遷《史記．項羽本紀》經典名句與閱讀理解焦點</p>
+                </div>
+                <button onclick="closeKnowledgeModal()" class="text-stone-400 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <div class="bg-stone-950 p-4 rounded-xl border border-stone-800">
+                    <div class="flex items-center gap-2 text-amber-400 font-serif font-bold mb-2">
+                        <i class="fa-solid fa-quote-left"></i> 項莊舞劍，意在沛公
+                    </div>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        <strong class="text-amber-300">典故：</strong>范增召項莊入帳舞劍，欲尋機刺殺劉邦。<br>
+                        <strong class="text-amber-300">寓意：</strong>比喻說話或行動表面上有一個名目，實則暗中別有所圖、另有企圖。
+                    </p>
+                </div>
+
+                <div class="bg-stone-950 p-4 rounded-xl border border-stone-800">
+                    <div class="flex items-center gap-2 text-amber-400 font-serif font-bold mb-2">
+                        <i class="fa-solid fa-quote-left"></i> 人為刀俎，我為魚肉
+                    </div>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        <strong class="text-amber-300">典故：</strong>劉邦欲假借如廁離席時，樊噲勸諫切莫拘泥小禮時所言。<br>
+                        <strong class="text-amber-300">寓意：</strong>比喻自己處於劣勢弱勢，生死完全掌握在別人手中。
+                    </p>
+                </div>
+
+                <div class="bg-stone-950 p-4 rounded-xl border border-stone-800">
+                    <div class="flex items-center gap-2 text-amber-400 font-serif font-bold mb-2">
+                        <i class="fa-solid fa-quote-left"></i> 大行不顧細謹，大禮不辭小讓
+                    </div>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        <strong class="text-amber-300">典故：</strong>樊噲切諫劉邦果斷離席脫身名言。<br>
+                        <strong class="text-amber-300">寓意：</strong>做大事不必拘泥於微小的謹慎，講大禮不需計較小小的謙讓。
+                    </p>
+                </div>
+
+                <div class="bg-stone-950 p-4 rounded-xl border border-stone-800">
+                    <div class="flex items-center gap-2 text-amber-400 font-serif font-bold mb-2">
+                        <i class="fa-solid fa-quote-left"></i> 勞苦功高 與 豎子不足與謀
+                    </div>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        <strong class="text-amber-300">典故：</strong>劉邦以「勞苦功高」謝罪降低項羽戒心；范增接過張良所獻玉斗後，拔劍撞破並怒罵項羽「豎子不足與謀！」。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Ending Analysis Report -->
+    <div id="endingModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-stone-900 border-2 border-amber-500/80 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl text-center">
+            <div id="endingBadge" class="inline-block bg-amber-950 text-amber-300 border border-amber-600 px-4 py-1 rounded-full text-xs font-bold tracking-widest mb-3 uppercase">
+                歷史結局推演報告
+            </div>
+            <h3 id="endingTitle" class="text-3xl font-serif font-black text-amber-100 mb-3">
+                安然脫身，還原經典歷史
+            </h3>
+            <p id="endingSubtitle" class="text-xs text-stone-400 mb-6 font-serif">
+                你的決策完全符合《史記．項羽本紀》記載之真實歷史發展！
+            </p>
+
+            <div id="endingNarrative" class="bg-stone-950/80 border border-stone-800 p-5 rounded-xl text-stone-300 text-sm leading-relaxed mb-6 font-serif text-left space-y-2">
+                你憑藉極度謙卑的政治姿態、拉攏項伯、樊噲闖帳震攝與芷陽小道果斷撤退，成功化解了兵力懸殊 4:1 的滅頂之災！
+            </div>
+
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="resetGame()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-bold transition shadow-lg flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> 重新體驗另一陣營與抉擇
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Core Logic JavaScript -->
+    <script>
+        // Web Audio API Synthesizer
+        let audioCtx = null;
+        let isAudioOn = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!isAudioOn) return;
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            try {
+                const now = audioCtx.currentTime;
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(150, now + 0.08);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'drum') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(120, now);
+                    osc.frequency.exponentialRampToValueAtTime(40, now + 0.3);
+                    gain.gain.setValueAtTime(0.6, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'sword') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(800, now);
+                    osc.frequency.exponentialRampToValueAtTime(200, now + 0.2);
+                    gain.gain.setValueAtTime(0.4, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                }
+            } catch (e) {
+                // Audio fallback silence
+            }
+        }
+
+        function toggleAudio() {
+            isAudioOn = !isAudioOn;
+            const icon = document.getElementById('audioIcon');
+            const text = document.getElementById('audioText');
+            if (isAudioOn) {
+                icon.className = 'fa-solid fa-volume-high text-amber-500';
+                text.innerText = '音效開';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-stone-500';
+                text.innerText = '音效關';
+            }
+        }
+
+        // Game Story Data
+        const gameStoryData = {
+            liubang: [
+                {
+                    chapterId: 1,
+                    badge: "第一章：告密與夜訪",
+                    title: "曹無傷告密與項伯夜訪",
+                    narrative: `秦朝滅亡，你（劉邦）率兵先入咸陽，為安撫民心退守霸上。不料左司馬曹無傷派人向項羽告密：「沛公欲王關中，使子嬰為相，珍寶盡有之。」<br><br>
+                                項羽兵力 40 萬怒攻函谷關，楚軍明日即將進攻霸上！深夜，楚軍左尹項伯（項羽叔父）因與張良舊好，連夜騎馬趕到霸上勸張良快逃。張良將此情情報告於你，你該如何回應？`,
+                    characters: [
+                        { name: "張良", role: "軍師謀士", desc: "運籌帷幄，建議劉邦示弱並拉攏項伯。" },
+                        { name: "項伯", role: "楚國左尹", desc: "項羽叔父，重義氣，與張良有生死之交。" }
+                    ],
+                    choices: [
+                        {
+                            text: "禮遇項伯，約為兒女親家，深情請託項伯向項羽說情。",
+                            feedback: "項伯大喜！答應替你向項羽求情，並交代你明日必須親自到鴻門向項羽謝罪！項羽疑心顯著下降。",
+                            suspicionChange: -25,
+                            survivalChange: +20,
+                            historicalAccuracy: "符合史實"
+                        },
+                        {
+                            text: "召集兵馬，命令十萬漢軍連夜主動襲擊鴻門楚軍營地！",
+                            feedback: "實力懸殊！10萬漢軍衝撞40萬精銳楚軍，項羽大怒親自領軍反擊，漢軍大敗潰散！",
+                            suspicionChange: +50,
+                            survivalChange: -60,
+                            historicalAccuracy: "背離史實（戰敗）"
+                        },
+                        {
+                            text: "收拾珍寶，連夜放棄霸上陣地逃回蜀地。",
+                            feedback: "項羽輕易佔領關中，失去民心與軍心的劉邦淪為流寇，徹底失去天下競爭力。",
+                            suspicionChange: +10,
+                            survivalChange: -40,
+                            historicalAccuracy: "背離史實（潰敗）"
+                        }
+                    ]
+                },
+                {
+                    chapterId: 2,
+                    badge: "第二章：赴宴與座次尊卑",
+                    title: "鴻門赴宴與恭謹謝罪",
+                    narrative: `次日清晨，你帶著張良、樊噲與百餘騎兵親自來到鴻門。見到項羽後，你極力放低姿態說道：「臣與將軍戮力攻秦，不自意能先入關破秦……今者有小人之言，令將軍與臣有隙。」<br><br>
+                                項羽聽後動搖，竟脫口說出：「此沛公左司馬曹無傷言之。」並擺設宴席。進入帳中後，座次安排極具政治尊卑隱喻！`,
+                    characters: [
+                        { name: "項羽", role: "西楚霸王", desc: "擁兵40萬，剛愎自用但性格重英雄義氣。" },
+                        { name: "范增", role: "楚陣營亞父", desc: "深謀慮遠，視劉邦為心腹大患，決意刺殺。" }
+                    ],
+                    choices: [
+                        {
+                            text: "主動坐於「坐南朝北」之臣屬卑位，順從項羽「坐西朝東」之主宰尊位。",
+                            feedback: "你極度謙卑的禮節滿足了項羽的英雄自尊心！項羽徹底放鬆警惕，但亞父范增則極度不滿，準備發動刺殺！",
+                            suspicionChange: -15,
+                            survivalChange: +15,
+                            historicalAccuracy: "符合史實"
+                        },
+                        {
+                            text: "堅持要與項羽平起平坐，選擇「坐北朝南」之尊貴位置。",
+                            feedback: "項羽與范增皆大怒，認為你無禮挑釁，范增當場下令衛士包圍，宴席直接轉為屠殺！",
+                            suspicionChange: +40,
+                            survivalChange: -50,
+                            historicalAccuracy: "背離史實（引發衝突）"
+                        }
+                    ]
+                },
+                {
+                    chapterId: 3,
+                    badge: "第三章：席間殺機三連擊",
+                    title: "玉玦暗示、項莊舞劍與樊噲闖帳",
+                    narrative: `宴席間，亞父范增多次舉起所佩玉玦，暗示項羽下決心刺殺你，項羽默然不應。<br><br>
+                                范增見項羽猶豫，走出帳外召項莊：「君王為人不忍，若入前為壽，請舞劍，因擊沛公於座，殺之！」項莊拔劍起舞，項伯亦拔劍起舞，常以身翼蔽你。情況萬分危急！`,
+                    characters: [
+                        { name: "項莊", role: "楚軍將領", desc: "受范增密令舞劍，意在刺殺劉邦。" },
+                        { name: "樊噲", role: "漢軍猛將", desc: "帶劍擁盾闖帳，豪飲啖肩，陳詞震攝項羽。" }
+                    ],
+                    choices: [
+                        {
+                            text: "由張良出帳召樊噲闖帳，帶劍擁盾入場，慷慨陳詞指責項羽賞罰不公。",
+                            feedback: "樊噲闖帳大罵，項羽不僅不怒反而稱許「壯士！」，賜酒與生豬腿。宴席殺氣被樊噲的豪氣徹底化解！",
+                            suspicionChange: -20,
+                            survivalChange: +25,
+                            historicalAccuracy: "符合史實"
+                        },
+                        {
+                            text: "挺身而出，親自拔劍與項莊對舞博弈！",
+                            feedback: "武力懸殊！項莊劍法精湛，三招之內將你刺傷，宴席亂成一團，漢軍敗退。",
+                            suspicionChange: +30,
+                            survivalChange: -40,
+                            historicalAccuracy: "背離史實（遇刺）"
+                        }
+                    ]
+                },
+                {
+                    chapterId: 4,
+                    badge: "第四章：絕境脫身與後續清理",
+                    title: "芷陽小道脫身與誅殺曹無傷",
+                    narrative: `樊噲闖帳後局勢緩和，你假借如廁離席，召樊噲、張良商議。樊噲切諫：「大行不顧細謹，大禮不辭小讓。如今人方為刀俎，我為魚肉，何辭為！」<br><br>
+                                項羽派陳平前來催促，你該如何脫身？`,
+                    characters: [
+                        { name: "曹無傷", role: "劉邦左司馬", desc: "告密內奸，導致鴻門宴危機的始作俑者。" }
+                    ],
+                    choices: [
+                        {
+                            text: "假借如廁離席，棄車騎從小路（芷陽道）騎馬突圍逃回霸上，留張良獻白璧玉斗。",
+                            feedback: "你安全逃回霸上！張良獻禮後，范增拔劍撞破玉斗怒罵：「豎子不足與謀！」你一回營立刻誅殺內奸曹無傷！",
+                            suspicionChange: -10,
+                            survivalChange: +30,
+                            historicalAccuracy: "符合史實"
+                        },
+                        {
+                            text: "返回宴席，向項羽依禮作揖告別後，再坐車慢悠悠回營。",
+                            feedback: "范增趁你返回大帳，強行勸說項羽將你扣押，劉邦最終被囚禁於鴻門。",
+                            suspicionChange: +25,
+                            survivalChange: -35,
+                            historicalAccuracy: "背離史實（被扣押）"
+                        }
+                    ]
+                }
+            ],
+            xiangyu: [
+                {
+                    chapterId: 1,
+                    badge: "第一章：告密與部署",
+                    title: "聽聞告密，怒攻霸上",
+                    narrative: `你（項羽）擁兵 40 萬攻破函谷關。劉邦左司馬曹無傷派人告密稱劉邦欲獨霸關中。亞父范增亦勸你：「劉邦入關財物無所取，婦女無所幸，此其志不在小，急擊勿失！」<br><br>
+                                當夜，叔父項伯私自會見張良後向你求情：「沛公不先破關，將軍安敢入？今人有大功而擊之，不義也。」你該如何決定？`,
+                    characters: [
+                        { name: "范增", role: "亞父謀士", desc: "主張果斷消滅劉邦，避免後患。" },
+                        { name: "項伯", role: "楚國左尹", desc: "勸項羽結交劉邦，維護分封義理。" }
+                    ],
+                    choices: [
+                        {
+                            text: "採納項伯建議，同意明日宴請前來謝罪的劉邦。",
+                            feedback: "你展現了諸侯霸主的度量，但亞父范增極度失望，決定在宴席上私下安排刺殺！",
+                            suspicionChange: -10,
+                            survivalChange: +10,
+                            historicalAccuracy: "符合史實"
+                        },
+                        {
+                            text: "採納范增建議，下令明日天亮全軍發動總攻消滅劉邦！",
+                            feedback: "40萬楚軍以雷霆之勢摧毀霸上漢軍，劉邦戰死。然而劉邦餘部與天下諸侯指責你濫殺功臣，楚軍陷入長期混戰。",
+                            suspicionChange: +40,
+                            survivalChange: -20,
+                            historicalAccuracy: "改寫歷史（武力鎮壓）"
+                        }
+                    ]
+                },
+                {
+                    chapterId: 2,
+                    badge: "第二章：鴻門宴席",
+                    title: "劉邦低頭謝罪與范增舉玦",
+                    narrative: `劉邦率百餘騎前來鴻門向你謝罪，言語極其恭謹：「臣與將軍戮力攻秦……今者有小人之言令將軍與臣有隙。」你感到十分受用，當場說出是曹無傷告密。<br><br>
+                                宴席上，范增三次舉起所佩玉玦示意你下令殺劉邦，你該如何回應？`,
+                    characters: [
+                        { name: "劉邦", role: "沛公", desc: "低姿態謝罪，降低項羽警覺。" }
+                    ],
+                    choices: [
+                        {
+                            text: "默然不應范增暗示，不忍在宴席上殺害已經低頭臣服的人。",
+                            feedback: "你的英雄氣概與剛愎自用讓你錯過了最佳刺殺時機。范增憤而召項莊舞劍！",
+                            suspicionChange: -15,
+                            survivalChange: -10,
+                            historicalAccuracy: "符合史實"
+                        },
+                        {
+                            text: "回應范增舉玦暗示，下令埋伏的刀斧手當場斬殺劉邦！",
+                            feedback: "劉邦當場被殺！張良與樊噲拼死突圍。你獲得了短期的勝利，但背負了「殺降屠功」的惡名。",
+                            suspicionChange: +50,
+                            survivalChange: -30,
+                            historicalAccuracy: "改寫歷史（刺殺成功）"
+                        }
+                    ]
+                },
+                {
+                    chapterId: 3,
+                    badge: "第三章：樊噲闖帳",
+                    title: "猛將闖帳，壯士賜酒",
+                    narrative: `項莊舞劍被項伯阻擋之際，樊噲帶劍擁盾衝入大帳，目眶盡裂看著你。你按劍問道：「客何為者？」張良答：「沛公參乘樊噲者也。」<br><br>
+                                樊噲義正嚴詞指責你：「懷王與諸將約，先破秦入咸陽者王之……今沛公先破秦，勞苦功高，大王聽小人之言欲誅有功之人，此亡秦之續耳！」你該如何處置？`,
+                    characters: [
+                        { name: "樊噲", role: "漢軍參乘", desc: "生啖豬肩，陳詞直諫。" }
+                    ],
+                    choices: [
+                        {
+                            text: "讚許其勇猛稱「壯士！」，赐酒與生豬腿，並賜坐。",
+                            feedback: "樊噲的豪氣深深打動了你，你徹底放下了對劉邦的殺心，將其視為麾下的忠臣。",
+                            suspicionChange: -20,
+                            survivalChange: +15,
+                            historicalAccuracy: "符合史實"
+                        },
+                        {
+                            text: "怒斥其無禮闖帳，下令衛士將樊噲推出去斬首！",
+                            feedback: "帳外漢軍侍衛與楚軍衛士發生劇烈衝突，鴻門宴演變為流血混戰。",
+                            suspicionChange: +30,
+                            survivalChange: -20,
+                            historicalAccuracy: "改寫歷史（引發衝突）"
+                        }
+                    ]
+                },
+                {
+                    chapterId: 4,
+                    badge: "第四章：劉邦逃逸",
+                    title: "張良獻禮與范增撞斗",
+                    narrative: `劉邦假借如廁離席，久未返回。隨後張良進帳謝罪：「沛公不勝杯杓，不能辭，謹使臣良奉白璧一雙拜獻大王，玉斗一雙拜獻亞父。」<br><br>
+                                劉邦此時已從小路逃回霸上。你接過白璧放在座位上，而亞父范增則接過玉斗拔劍擊碎！你該如何反應？`,
+                    characters: [
+                        { name: "范增", role: "亞父", desc: "拔劍撞破玉斗，預言天下必歸劉邦。" }
+                    ],
+                    choices: [
+                        {
+                            text: "安然接受白璧，包容范增的失態，按原計畫進行天下分封。",
+                            feedback: "你分封劉邦為漢王於蜀地。然而數年後，劉邦明修棧道暗度陳倉，楚漢戰爭爆發！",
+                            suspicionChange: 0,
+                            survivalChange: 0,
+                            historicalAccuracy: "符合史實"
+                        },
+                        {
+                            text: "大怒劉邦不辭而別，親率騎兵追殺至霸上營地！",
+                            feedback: "劉邦已回營嚴加防範並誅殺了曹無傷，楚軍強攻霸上未果，陷入長期消耗戰。",
+                            suspicionChange: +20,
+                            survivalChange: -15,
+                            historicalAccuracy: "改寫歷史（追擊戰）"
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Active Game State
+        let currentFaction = 'liubang';
+        let currentChapterIndex = 0;
+        let suspicionValue = 45; // Suspicion gauge
+        let survivalValue = 60;  // Survival gauge
+        let chapterResolved = false;
+
+        // Init Game on Load
+        window.onload = function() {
+            renderChapter();
+        };
+
+        function startGame() {
+            playSound('click');
+            document.getElementById('coverScreen').classList.add('hidden');
+        }
+
+        function selectFaction(faction) {
+            playSound('click');
+            currentFaction = faction;
+            currentChapterIndex = 0;
+            
+            if (faction === 'liubang') {
+                document.getElementById('selectLiubang').className = "p-3 rounded-lg border border-amber-600/50 bg-amber-950/40 text-left transition relative overflow-hidden";
+                document.getElementById('selectXiangyu').className = "p-3 rounded-lg border border-stone-800 bg-stone-800/40 text-left transition relative overflow-hidden opacity-60";
+                suspicionValue = 45;
+                survivalValue = 60;
+                document.getElementById('gauge1Label').innerText = "項羽疑心值（警戒度）";
+                document.getElementById('gauge2Label').innerText = "漢軍生存安全率";
+            } else {
+                document.getElementById('selectXiangyu').className = "p-3 rounded-lg border border-red-600/50 bg-red-950/40 text-left transition relative overflow-hidden";
+                document.getElementById('selectLiubang').className = "p-3 rounded-lg border border-stone-800 bg-stone-800/40 text-left transition relative overflow-hidden opacity-60";
+                suspicionValue = 20;
+                survivalValue = 90;
+                document.getElementById('gauge1Label').innerText = "亞父范增不滿度";
+                document.getElementById('gauge2Label').innerText = "霸王威望與掌控度";
+            }
+            updateGauges();
+            renderChapter();
+        }
+
+        function updateGauges() {
+            // Clamp 0 to 100
+            suspicionValue = Math.max(0, Math.min(100, suspicionValue));
+            survivalValue = Math.max(0, Math.min(100, survivalValue));
+
+            document.getElementById('gauge1Val').innerText = suspicionValue + '%';
+            document.getElementById('gauge1Bar').style.width = suspicionValue + '%';
+
+            document.getElementById('gauge2Val').innerText = survivalValue + '%';
+            document.getElementById('gauge2Bar').style.width = survivalValue + '%';
+        }
+
+        function renderChapter() {
+            const chapterData = gameStoryData[currentFaction][currentChapterIndex];
+            chapterResolved = false;
+
+            // Hide feedback box
+            document.getElementById('feedbackBox').classList.add('hidden');
+
+            // Render Header & Progress
+            document.getElementById('chapterBadge').innerText = chapterData.badge;
+            document.getElementById('chapterProgress').innerText = `關卡 ${currentChapterIndex + 1} / 4`;
+            document.getElementById('storyTitle').innerText = chapterData.title;
+            document.getElementById('storyNarrative').innerHTML = chapterData.narrative;
+
+            // Render Character Intel Cards
+            const intelContainer = document.getElementById('characterIntel');
+            intelContainer.innerHTML = '';
+            chapterData.characters.forEach(char => {
+                const card = document.createElement('div');
+                card.className = "bg-stone-950/80 p-3 rounded-lg border border-stone-800/80 text-xs flex items-start gap-2.5";
+                card.innerHTML = `
+                    <div class="w-7 h-7 rounded bg-amber-950 border border-amber-700/50 flex items-center justify-center font-serif font-bold text-amber-300 flex-shrink-0">
+                        ${char.name[0]}
+                    </div>
+                    <div>
+                        <div class="font-bold text-stone-200">${char.name} <span class="text-[10px] text-amber-500 font-normal">(${char.role})</span></div>
+                        <div class="text-stone-400 mt-0.5">${char.desc}</div>
+                    </div>
+                `;
+                intelContainer.appendChild(card);
+            });
+
+            // Render Choices
+            const choicesContainer = document.getElementById('choicesContainer');
+            choicesContainer.innerHTML = '';
+
+            chapterData.choices.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 rounded-xl border border-stone-800 bg-stone-950/80 hover:bg-stone-800/90 text-left transition flex items-start gap-3 group relative overflow-hidden";
+                btn.onclick = () => makeChoice(choice);
+
+                btn.innerHTML = `
+                    <div class="w-6 h-6 rounded-full bg-stone-800 group-hover:bg-amber-600 group-hover:text-stone-950 text-stone-400 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 transition">
+                        ${String.fromCharCode(65 + idx)}
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-serif font-medium text-stone-200 group-hover:text-amber-200 transition">
+                            ${choice.text}
+                        </p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-stone-600 group-hover:text-amber-400 group-hover:translate-x-1 transition self-center"></i>
+                `;
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        function makeChoice(choice) {
+            if (chapterResolved) return;
+
+            chapterResolved = true;
+            playSound('drum');
+
+            // A chapter may only have one decision. Lock every option immediately.
+            document.querySelectorAll('#choicesContainer button').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('cursor-not-allowed', 'opacity-50');
+            });
+
+            // Apply metric changes
+            suspicionValue += choice.suspicionChange;
+            survivalValue += choice.survivalChange;
+            updateGauges();
+
+            // Risky counterfactual choices end the run at once.
+            if (choice.historicalAccuracy !== '符合史實') {
+                showDefeatEnding(
+                    '戰略敗局：衝動決策',
+                    `${choice.feedback}<br><br>你選擇了背離史實的高風險策略。在兵力與情報皆處於劣勢的局面中，一次誤判便足以使全局崩潰。`
+                );
+                return;
+            }
+
+            const warningDefeat = getWarningDefeat();
+            if (warningDefeat) {
+                showDefeatEnding(warningDefeat.title, warningDefeat.narrative);
+                return;
+            }
+
+            // Display Feedback Box
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.classList.remove('hidden');
+
+            document.getElementById('feedbackTitle').innerText = `策略推演結果（${choice.historicalAccuracy}）`;
+            document.getElementById('feedbackText').innerText = choice.feedback;
+            document.getElementById('feedbackImpact').innerText = `變動結果：疑心/不滿度 (${choice.suspicionChange >= 0 ? '+' : ''}${choice.suspicionChange}%) | 生存/威望 (${choice.survivalChange >= 0 ? '+' : ''}${choice.survivalChange}%)`;
+
+            // Scroll down to feedback box smoothly
+            feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function getWarningDefeat() {
+            if (suspicionValue > 80) {
+                return currentFaction === 'liubang'
+                    ? {
+                        title: '警戒敗局：楚軍發動進攻',
+                        narrative: '項羽的警戒度已超過 80%，和解空間徹底消失。四十萬楚軍向霸上進攻，漢軍無力抵擋。'
+                    }
+                    : {
+                        title: '警戒敗局：亞父離心',
+                        narrative: '范增不滿度已超過 80%，楚軍決策核心徹底失和。你失去最重要的戰略支柱，霸業因此動搖。'
+                    };
+            }
+
+            if (survivalValue <= 25) {
+                return currentFaction === 'liubang'
+                    ? {
+                        title: '警戒敗局：漢軍潰散',
+                        narrative: '漢軍生存安全率跌至 25% 以下，軍心與退路俱失。楚軍壓境之下，霸上營地最終潰散。'
+                    }
+                    : {
+                        title: '警戒敗局：楚軍失控',
+                        narrative: '霸王威望與掌控度跌至臨界點以下，諸侯與部將不再聽令。楚軍雖強，卻因內部失控而失去戰略主動。'
+                    };
+            }
+
+            return null;
+        }
+
+        function nextChapter() {
+            playSound('click');
+            if (currentChapterIndex < 3) {
+                currentChapterIndex++;
+                renderChapter();
+            } else {
+                showEnding();
+            }
+        }
+
+        function showEnding() {
+            playSound('sword');
+            const endingModal = document.getElementById('endingModal');
+            endingModal.classList.remove('hidden');
+
+            document.getElementById('endingBadge').innerText = '歷史結局推演報告';
+
+            const isLiubang = currentFaction === 'liubang';
+            document.getElementById('endingTitle').innerText = isLiubang ? "鴻門脫身，奠定漢室基業" : "霸王設宴，天下諸侯分封";
+            document.getElementById('endingSubtitle').innerText = `遊戲結算：最終安全率/威望 ${survivalValue}% | 疑心/不滿度 ${suspicionValue}%`;
+
+            let narrativeHtml = "";
+            if (isLiubang) {
+                narrativeHtml = `你成功化解了鴻門宴上的無數殺機！正如《史記．項羽本紀》所載，劉邦在關中危局中展現了絕佳的政治彈性與臣服姿態，成功保全了十萬漢軍。<br><br>
+                數年後，劉邦拜韓信為將，明修棧道暗度陳倉，最終在垓下之戰擊敗項羽，建立四百年大漢帝國！`;
+            } else {
+                narrativeHtml = `你在鴻門宴上展示了楚國40萬大軍的絕對權威。然而，因錯失消滅劉邦的良機，並拔劍分封十八路諸侯，導致楚漢戰爭全面爆發。<br><br>
+                歷史證明，項羽個人武力冠絕天下，但在後勤與人才統籌上終究不敵劉邦團隊。`;
+            }
+
+            document.getElementById('endingNarrative').innerHTML = narrativeHtml;
+        }
+
+        function showDefeatEnding(title, narrative) {
+            playSound('sword');
+            document.getElementById('endingModal').classList.remove('hidden');
+            document.getElementById('endingBadge').innerText = '戰略敗局結局';
+            document.getElementById('endingTitle').innerText = title;
+            document.getElementById('endingSubtitle').innerText = `最終安全率/威望 ${survivalValue}% | 疑心/不滿度 ${suspicionValue}%`;
+            document.getElementById('endingNarrative').innerHTML = narrative;
+        }
+
+        function resetGame() {
+            playSound('click');
+            document.getElementById('endingModal').classList.add('hidden');
+            document.getElementById('seatingModal').classList.add('hidden');
+            document.getElementById('knowledgeModal').classList.add('hidden');
+            currentChapterIndex = 0;
+            selectFaction('liubang');
+        }
+
+        function openSeatingModal() {
+            playSound('click');
+            document.getElementById('seatingModal').classList.remove('hidden');
+        }
+
+        function closeSeatingModal() {
+            playSound('click');
+            document.getElementById('seatingModal').classList.add('hidden');
+        }
+
+        function openKnowledgeModal() {
+            playSound('click');
+            document.getElementById('knowledgeModal').classList.remove('hidden');
+        }
+
+        function closeKnowledgeModal() {
+            playSound('click');
+            document.getElementById('knowledgeModal').classList.add('hidden');
+        }
+
+        function showSeatInfo(person) {
+            playSound('click');
+            const detailBox = document.getElementById('seatDetailBox');
+            if (person === 'xiangyu') {
+                detailBox.innerHTML = `<strong class="text-red-400">【坐西朝東．項羽與項伯】（最尊貴位）</strong><br>
+                古代將領/宴飲中，室內座次以「坐西朝東（面東）」為最尊位置！項羽坐於此位，象徵其自居為天下諸侯的最高主宰者，將劉邦視為前來臣服拜謝的下屬。`;
+            } else if (person === 'fanzeng') {
+                detailBox.innerHTML = `<strong class="text-amber-400">【坐北朝南．亞父范增】（次尊位）</strong><br>
+                「坐北朝南」原本為帝王聽政尊位，在此處宴席上作為長者（亞父）尊位。范增居高臨下，能全盤俯瞰宴席，因此能多次舉玉玦示意項羽刺殺劉邦。`;
+            } else if (person === 'liubang') {
+                detailBox.innerHTML = `<strong class="text-amber-300">【坐南朝北．沛公劉邦】（臣屬卑位）</strong><br>
+                「坐南朝北（面北）」為臣子面見君主謝罪之卑位。劉邦主動選擇坐於此處，向項羽展現極度的謙卑與臣服，成功降低了項羽的警覺心。`;
+            } else if (person === 'zhangliang') {
+                detailBox.innerHTML = `<strong class="text-blue-400">【坐東朝西．謀士張良】（隨侍卑位）</strong><br>
+                張良作為沛公隨行參謀隨侍在側，位居最卑之處，但正好便於觀察全場氣氛，並隨時出帳召樊噲救援。`;
+            }
+        }
+    </script>
+</body>
+</html>
